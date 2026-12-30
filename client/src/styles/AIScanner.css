@@ -1,0 +1,286 @@
+.ai-scanner {
+    position: relative;
+    overflow: hidden;
+    margin-top: 30px;
+    padding: 35px 20px;
+    border: 1px solid rgba(34, 211, 238, 0.25);
+    border-radius: 20px;
+    text-align: center;
+    background-color: #080e1a;
+    background-image:
+        linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+    background-size: 25px 25px;
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.12);
+}
+
+/* Scanner Heading */
+
+.scanner-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #a78bfa;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.scanner-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22d3ee;
+    box-shadow: 0 0 15px #22d3ee;
+    animation: scanner-pulse 1.5s infinite;
+}
+
+/* Radar Container */
+
+.scanner-radar {
+    position: relative;
+    width: min(260px, 100%);
+    aspect-ratio: 1;
+    margin: 35px auto;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(34, 211, 238, 0.12),
+        transparent 70%
+    );
+}
+
+/* Radar Rings */
+
+.radar-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    border-radius: 50%;
+}
+
+.ring-one {
+    width: 25%;
+    height: 25%;
+}
+
+.ring-two {
+    width: 45%;
+    height: 45%;
+}
+
+.ring-three {
+    width: 65%;
+    height: 65%;
+}
+
+.ring-four {
+    width: 85%;
+    height: 85%;
+}
+
+/* Radar Crosshair */
+
+.radar-horizontal,
+.radar-vertical {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(34, 211, 238, 0.2);
+}
+
+.radar-horizontal {
+    width: 85%;
+    height: 1px;
+}
+
+.radar-vertical {
+    width: 1px;
+    height: 85%;
+}
+
+/* Rotating Radar Sweep */
+
+.radar-sweep {
+    position: absolute;
+    inset: 7.5%;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 270deg,
+        rgba(34, 211, 238, 0.5) 360deg
+    );
+    animation: scanner-rotate 3s linear infinite;
+}
+
+/* Outer Rotating Ring */
+
+.radar-outer-ring {
+    position: absolute;
+    inset: 0;
+    border: 2px dashed rgba(139, 92, 246, 0.7);
+    border-radius: 50%;
+    animation: scanner-rotate 15s linear infinite reverse;
+}
+
+/* Central Security Shield */
+
+.scanner-shield {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #22d3ee;
+    background: #101827;
+    border: 1px solid #22d3ee;
+    box-shadow: 0 0 30px rgba(34, 211, 238, 0.4);
+    z-index: 2;
+}
+
+/* Glowing Radar Points */
+
+.radar-point {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #67e8f9;
+    box-shadow: 0 0 12px #22d3ee;
+    animation: scanner-pulse 2s infinite;
+}
+
+.point-one {
+    top: 25%;
+    left: 30%;
+}
+
+.point-two {
+    top: 60%;
+    left: 75%;
+    animation-delay: 0.5s;
+}
+
+.point-three {
+    top: 75%;
+    left: 35%;
+    animation-delay: 1s;
+}
+
+.point-four {
+    top: 20%;
+    left: 65%;
+    animation-delay: 1.5s;
+}
+
+/* Scanner Status */
+
+.ai-scanner h2 {
+    color: #67e8f9;
+    font-size: clamp(15px, 3vw, 20px);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.ai-scanner p {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+/* Animated Loading Bar */
+
+.scanner-progress {
+    position: relative;
+    width: 80%;
+    max-width: 350px;
+    height: 5px;
+    margin: auto;
+    background: #1e293b;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.scanner-progress-bar {
+    position: absolute;
+    width: 35%;
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+    animation: scanner-loading 2s ease-in-out infinite;
+}
+
+/* AI Capabilities */
+
+.scanner-capabilities {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.scanner-capabilities span {
+    padding: 8px 12px;
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    border-radius: 6px;
+    background: rgba(139, 92, 246, 0.08);
+    color: #a78bfa;
+    font-size: 11px;
+}
+
+.scanner-footer {
+    margin-top: 25px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #64748b;
+}
+
+/* Keyframe Animations */
+
+@keyframes scanner-rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes scanner-pulse {
+    0%, 100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes scanner-loading {
+    0% {
+        left: -35%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .ai-scanner * {
+        animation: none !important;
+    }
+}
